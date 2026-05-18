@@ -1068,6 +1068,24 @@ def filter_fitm_lessons_by_weekday(lessons: List[Dict[str, Any]], day_index: int
     return result
 
 
+def filter_fitm_lessons_for_next_days(
+    lessons: List[Dict[str, Any]], start_date: datetime, days_count: int = 7
+) -> List[Dict[str, Any]]:
+    """Filter FITM lessons from start_date to start_date + (days_count - 1)."""
+    start_day = start_date.date()
+    end_day = (start_date + timedelta(days=max(days_count - 1, 0))).date()
+    result: List[Dict[str, Any]] = []
+
+    for lesson in lessons:
+        parsed = parse_fitm_lesson_date(lesson)
+        if not parsed:
+            continue
+        lesson_day = parsed.date()
+        if start_day <= lesson_day <= end_day:
+            result.append(lesson)
+    return result
+
+
 def build_fitm_day_keyboard() -> InlineKeyboardMarkup:
     """Build weekday keyboard for selected FITM entity."""
     keyboard = [
@@ -1202,12 +1220,12 @@ async def today_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         mode, _faculty_id, entity_name, lessons = payload
         today_dt = get_now()
         filtered = filter_fitm_lessons_by_date(lessons, today_dt)
-        text = format_fitm_single_day_result(filtered, entity_name, mode, "Сьогодні")
+        text = format_fitm_single_day_result(filtered, entity_name, mode, "\u0421\u044c\u043e\u0433\u043e\u0434\u043d\u0456")
         await reply_with_chunks(update.effective_message, text)
         return
 
     await update.effective_message.reply_text(
-        "Щоб подивитися розклад, спочатку оберіть викладача або групу.",
+        "\u0429\u043e\u0431 \u043f\u043e\u0434\u0438\u0432\u0438\u0442\u0438\u0441\u044f \u0440\u043e\u0437\u043a\u043b\u0430\u0434, \u0441\u043f\u043e\u0447\u0430\u0442\u043a\u0443 \u043e\u0431\u0435\u0440\u0456\u0442\u044c \u0432\u0438\u043a\u043b\u0430\u0434\u0430\u0447\u0430 \u0430\u0431\u043e \u0433\u0440\u0443\u043f\u0443.",
         reply_markup=build_main_menu_keyboard(),
     )
     await show_my_selection(update, context)
@@ -1239,7 +1257,7 @@ async def tomorrow_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -
 
 
 async def week_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Show full week schedule."""
+    """Show 7-day schedule window: today + next 6 days."""
     _ = context
     pref = get_preference_safe(get_effective_user_id(update))
     try:
@@ -1250,12 +1268,26 @@ async def week_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
 
     if payload:
         mode, _faculty_id, entity_name, lessons = payload
-        text = format_fitm_lessons_grouped(lessons, entity_name, mode)
+        now = get_now()
+        window_start = datetime(now.year, now.month, now.day)
+        filtered = filter_fitm_lessons_for_next_days(lessons, window_start, days_count=7)
+
+        if not filtered:
+            role = "\u0432\u0438\u043a\u043b\u0430\u0434\u0430\u0447\u0430" if mode == "teacher" else "\u0433\u0440\u0443\u043f\u0438"
+            await update.effective_message.reply_text(
+                f"\u0414\u043b\u044f {role} \u00ab{entity_name}\u00bb \u043d\u0435\u043c\u0430\u0454 \u043f\u0430\u0440 \u043d\u0430 \u043d\u0430\u0439\u0431\u043b\u0438\u0436\u0447\u0456 7 \u0434\u043d\u0456\u0432."
+            )
+            return
+
+        start_label = window_start.strftime("%d.%m.%Y")
+        end_label = (window_start + timedelta(days=6)).strftime("%d.%m.%Y")
+        schedule_text = format_fitm_lessons_grouped(filtered, entity_name, mode)
+        text = f"\U0001f4c6 \u0420\u043e\u0437\u043a\u043b\u0430\u0434 \u043d\u0430 7 \u0434\u043d\u0456\u0432 ({start_label} - {end_label})\n\n{schedule_text}"
         await reply_with_chunks(update.effective_message, text)
         return
 
     await update.effective_message.reply_text(
-        "Щоб подивитися розклад, спочатку оберіть викладача або групу.",
+        "\u0429\u043e\u0431 \u043f\u043e\u0434\u0438\u0432\u0438\u0442\u0438\u0441\u044f \u0440\u043e\u0437\u043a\u043b\u0430\u0434, \u0441\u043f\u043e\u0447\u0430\u0442\u043a\u0443 \u043e\u0431\u0435\u0440\u0456\u0442\u044c \u0432\u0438\u043a\u043b\u0430\u0434\u0430\u0447\u0430 \u0430\u0431\u043e \u0433\u0440\u0443\u043f\u0443.",
         reply_markup=build_main_menu_keyboard(),
     )
     await show_my_selection(update, context)

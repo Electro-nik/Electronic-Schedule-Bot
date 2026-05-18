@@ -1,1 +1,12 @@
 python seeder.py --file fitm_timetable_db.json --format fitm_db --reset
+
+
+nano /etc/systemd/system/electronic-schedule-bot.service
+
+systemctl daemon-reload
+systemctl enable electronic-schedule-bot
+systemctl start electronic-schedule-bot
+systemctl status electronic-schedule-bot
+systemctl stop electronic-schedule-bot
+
+journalctl -u electronic-schedule-bot -f
