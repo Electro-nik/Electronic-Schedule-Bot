@@ -1,0 +1,176 @@
+{
+  "schedule": {
+    "Понеділок": [
+      {
+        "lesson_number": 1,
+        "start_time": "08:30",
+        "end_time": "09:50",
+        "subject_name": "Математика",
+        "teacher_name": "Іваненко І.І.",
+        "classroom": "ауд. 101"
+      },
+      {
+        "lesson_number": 2,
+        "start_time": "10:00",
+        "end_time": "11:20",
+        "subject_name": "Фізика",
+        "teacher_name": "Петренко О.О.",
+        "classroom": "ауд. 203"
+      },
+      {
+        "lesson_number": 3,
+        "start_time": "11:40",
+        "end_time": "13:00",
+        "subject_name": "Програмування",
+        "teacher_name": "Сидоренко М.М.",
+        "classroom": "лаб. 3 / https://meet.example/py"
+      },
+      {
+        "lesson_number": 4,
+        "start_time": "13:20",
+        "end_time": "14:40",
+        "subject_name": "Англійська мова",
+        "teacher_name": "Ковальчук Л.І.",
+        "classroom": "ауд. 109"
+      }
+    ],
+    "Вівторок": [
+      {
+        "lesson_number": 1,
+        "start_time": "08:30",
+        "end_time": "09:50",
+        "subject_name": "Історія",
+        "teacher_name": "Гриценко Н.В.",
+        "classroom": "ауд. 215"
+      },
+      {
+        "lesson_number": 2,
+        "start_time": "10:00",
+        "end_time": "11:20",
+        "subject_name": "Українська мова",
+        "teacher_name": "Мельник Т.П.",
+        "classroom": "ауд. 112"
+      },
+      {
+        "lesson_number": 3,
+        "start_time": "11:40",
+        "end_time": "13:00",
+        "subject_name": "Бази даних",
+        "teacher_name": "Романюк С.В.",
+        "classroom": "лаб. 1"
+      },
+      {
+        "lesson_number": 4,
+        "start_time": "13:20",
+        "end_time": "14:40",
+        "subject_name": "Фізкультура",
+        "teacher_name": "Бондаренко А.А.",
+        "classroom": "спортзал"
+      }
+    ],
+    "Середа": [
+      {
+        "lesson_number": 1,
+        "start_time": "08:30",
+        "end_time": "09:50",
+        "subject_name": "Алгоритми",
+        "teacher_name": "Лисенко О.П.",
+        "classroom": "ауд. 305"
+      },
+      {
+        "lesson_number": 2,
+        "start_time": "10:00",
+        "end_time": "11:20",
+        "subject_name": "Комп'ютерні мережі",
+        "teacher_name": "Ткаченко Р.І.",
+        "classroom": "лаб. 5"
+      },
+      {
+        "lesson_number": 3,
+        "start_time": "11:40",
+        "end_time": "13:00",
+        "subject_name": "Вебтехнології",
+        "teacher_name": "Захарченко Ю.С.",
+        "classroom": "https://meet.example/web"
+      },
+      {
+        "lesson_number": 4,
+        "start_time": "13:20",
+        "end_time": "14:40",
+        "subject_name": "Лінійна алгебра",
+        "teacher_name": "Данилюк В.П.",
+        "classroom": "ауд. 118"
+      }
+    ],
+    "Четвер": [
+      {
+        "lesson_number": 1,
+        "start_time": "08:30",
+        "end_time": "09:50",
+        "subject_name": "Операційні системи",
+        "teacher_name": "Клименко Д.М.",
+        "classroom": "лаб. 2"
+      },
+      {
+        "lesson_number": 2,
+        "start_time": "10:00",
+        "end_time": "11:20",
+        "subject_name": "Економіка",
+        "teacher_name": "Марченко О.С.",
+        "classroom": "ауд. 201"
+      },
+      {
+        "lesson_number": 3,
+        "start_time": "11:40",
+        "end_time": "13:00",
+        "subject_name": "Python-практика",
+        "teacher_name": "Сидоренко М.М.",
+        "classroom": "лаб. 3"
+      },
+      {
+        "lesson_number": 4,
+        "start_time": "13:20",
+        "end_time": "14:40",
+        "subject_name": "Кібербезпека",
+        "teacher_name": "Кравченко І.Б.",
+        "classroom": "ауд. 310"
+      }
+    ],
+    "П'ятниця": [
+      {
+        "lesson_number": 1,
+        "start_time": "08:30",
+        "end_time": "09:50",
+        "subject_name": "Проєктний практикум",
+        "teacher_name": "Гончаренко Я.В.",
+        "classroom": "коворкінг"
+      },
+      {
+        "lesson_number": 2,
+        "start_time": "10:00",
+        "end_time": "11:20",
+        "subject_name": "Дискретна математика",
+        "teacher_name": "Міщенко К.О.",
+        "classroom": "ауд. 107"
+      },
+      {
+        "lesson_number": 3,
+        "start_time": "11:40",
+        "end_time": "13:00",
+        "subject_name": "Тестування ПЗ",
+        "teacher_name": "Кравець І.Р.",
+        "classroom": "лаб. 4"
+      },
+      {
+        "lesson_number": 4,
+        "start_time": "13:20",
+        "end_time": "14:40",
+        "subject_name": "Кураторська година",
+        "teacher_name": "Куратор групи",
+        "classroom": "ауд. 101"
+      }
+    ],
+    "Субота": [],
+    "Неділя": []
+  }
+}

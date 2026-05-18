@@ -1,0 +1,1 @@
+python seeder.py --file fitm_timetable_db.json --format fitm_db --reset
